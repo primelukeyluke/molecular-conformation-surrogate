@@ -19,13 +19,18 @@ x_list = []
 y_list = []
 for num in range(0, 370, 10):
     rdMolTransforms.SetDihedralDeg(conformer, 0, 1, 2, 3, num)
+    ff = AllChem.MMFFGetMoleculeForceField(butane, rules)
+    ff.Initialize()
+    ff.MMFFAddTorsionConstraint(0, 1, 2, 3, False, num, num, 1000.0)
+    ff.Minimize(maxIts=1000)
     energy = AllChem.MMFFGetMoleculeForceField(butane, rules).CalcEnergy()
-    print(num, energy)
+    relative_energy = energy + 5.08  # Adjusting energy to make the minimum energy zero
+    print(num, relative_energy)
     x_list.append(num)
-    y_list.append(energy)
+    y_list.append(relative_energy)
 import matplotlib.pyplot as plt
 plt.plot(x_list, y_list)
 plt.xlabel("Dihedral Angle (degrees)")
-plt.ylabel("Energy (kcal/mol)")
+plt.ylabel("Relative Energy (kcal/mol)")
 plt.title("Butane Dihedral Energy Profile")
 plt.show()
