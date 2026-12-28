@@ -24,7 +24,7 @@ for num in range(0, 370, 10):
     ff.MMFFAddTorsionConstraint(0, 1, 2, 3, False, num, num, 1000.0)
     ff.Minimize(maxIts=1000)
     energy = AllChem.MMFFGetMoleculeForceField(butane, rules).CalcEnergy()
-    relative_energy = energy + 5.08  # Adjusting energy to make the minimum energy zero
+    relative_energy = energy - anti_energy  # Adjusting energy to make the minimum energy zero
     print(num, relative_energy)
     x_list.append(num)
     y_list.append(relative_energy)
