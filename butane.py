@@ -34,3 +34,6 @@ plt.xlabel("Dihedral Angle (degrees)")
 plt.ylabel("Relative Energy (kcal/mol)")
 plt.title("Butane Dihedral Energy Profile")
 plt.show()
+import pandas as pd
+data = pd.DataFrame({"Angle": x_list, "Energy": y_list})
+data.to_csv("butane_data.csv", index=False)
